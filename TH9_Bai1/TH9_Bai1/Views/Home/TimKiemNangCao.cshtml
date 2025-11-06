@@ -1,0 +1,91 @@
+﻿@model TH9_Bai1.Models.SearchViewModel
+
+@{
+    ViewBag.Title = "Tìm Kiếm Nâng Cao";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+<hr />
+
+@using (Html.BeginForm("TimKiemNangCao", "Home", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.TuKhoa, new { @class = "form-label" })
+                @Html.EditorFor(m => m.TuKhoa, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên sách..." } })
+            </div>
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(m => m.MaChuDe, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.MaChuDe, Model.DanhSachChuDe, "--- Tất cả chủ đề ---", new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.KhoangGia, new { @class = "form-label" })
+
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.KhoangGia, "", new { @class = "form-check-input", id = "gia_all", @checked = (Model.KhoangGia == null) })
+                <label class="form-check-label" for="gia_all">Tất cả</label>
+            </div>
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.KhoangGia, "0-80000", new { @class = "form-check-input", id = "gia_1" })
+                <label class="form-check-label" for="gia_1">Dưới 80.000 VNĐ</label>
+            </div>
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.KhoangGia, "80000-100000", new { @class = "form-check-input", id = "gia_2" })
+                <label class="form-check-label" for="gia_2">Từ 80.000 - 100.000 VNĐ</label>
+            </div>
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.KhoangGia, "100000-150000", new { @class = "form-check-input", id = "gia_3" })
+                <label class="form-check-label" for="gia_3">Từ 100.000 - 150.000 VNĐ</label>
+            </div>
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.KhoangGia, "150000+", new { @class = "form-check-input", id = "gia_4" })
+                <label class="form-check-label" for="gia_4">Trên 150.000 VNĐ</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group mt-3">
+        <input type="submit" value="Tìm Kiếm" class="btn btn-primary" />
+    </div>
+}
+
+<hr />
+<h3 style="margin-top: 20px;">KẾT QUẢ TÌM KIẾM</h3>
+
+@if (!Model.KetQuaTimKiem.Any())
+{
+    <p>Không tìm thấy sách nào phù hợp với tiêu chí của bạn.</p>
+}
+else
+{
+    <p>Tìm thấy <strong>@Model.KetQuaTimKiem.Count()</strong> kết quả.</p>
+
+   <main>
+    <div class="container">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <div class="card-container">
+            @foreach (var s in Model.KetQuaTimKiem)
+            {
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="~/Content/HinhAnhSP/@s.AnhBia" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">@s.TenSach</h3>
+                        @Html.ActionLink("Chi Tiết", "XemChiTiet", "Home", new { id = s.MaSach }, new { @class = "btn btn-warning" })
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</main>
+
+}

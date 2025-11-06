@@ -1,0 +1,45 @@
+﻿@model TH9_Bai1.Models.SachTheoChuDeViewModel
+
+@{
+    ViewBag.Title = "Sách chủ đề: " + Model.TenChuDe;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center" style="color: #0056b3; text-transform: uppercase;">
+    SÁCH CHỦ ĐỀ: @Model.TenChuDe
+</h2>
+<hr />
+
+@if (!Model.DanhSachSach.Any())
+{
+    <p class="text-center">Hiện chưa có sách nào thuộc chủ đề này.</p>
+}
+else
+{
+    
+    <main>
+        <div class="container">
+            <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+            <div class="card-container">
+                @foreach (var s in Model.DanhSachSach)
+                {
+                    <div class="card">
+                        <div class="card-img-container">
+                            <img src="~/Content/HinhAnhSP/@s.AnhBia" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">@s.TenSach</h3>
+                            @Html.ActionLink("Chi Tiết", "XemChiTiet", "Home", new { id = s.MaSach }, new { @class = "btn btn-warning" })
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </main>
+}
+
+<br />
+<div>
+    @Html.ActionLink("Quay lại trang chủ", "Index", "Home", null, new { @class = "btn btn-outline-primary" })
+</div>

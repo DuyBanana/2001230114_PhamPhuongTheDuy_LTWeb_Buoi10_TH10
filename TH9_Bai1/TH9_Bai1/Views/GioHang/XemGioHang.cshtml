@@ -1,0 +1,122 @@
+﻿@model TH9_Bai1.Models.GioHangViewModel
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>THÔNG TIN GIỎ HÀNG</h2>
+
+@if (Model.Cart == null || Model.Cart.list.Count == 0)
+{
+    <p class="alert alert-info">Giỏ hàng của bạn đang trống.</p>
+    @Html.ActionLink("Quay lại trang chủ", "Index", "Home", null, new { @class = "btn btn-primary" })
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr class="table-dark">
+                <th>Mã sách</th>
+                <th style="width: 20%;">Ảnh bìa</th>
+                <th>Tên sách</th>
+                <th>Đơn giá</th>
+                <th style="width: 15%;">Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Cart.list)
+            {
+                <tr>
+                    <td>@item.iMaSach</td>
+                    <td><img src="~/Content/HinhAnhSP/@item.sAnhBia" alt="@item.sTenSach" class="img-fluid" /></td>
+                    <td>@item.sTenSach</td>
+                    <td>@string.Format("{0:N0}", item.dDonGia) VNĐ</td>
+                    <td>
+                        @* Form Cập nhật số lượng *@
+                        @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { maSach = item.iMaSach }, FormMethod.Post, new { @class = "d-flex" }))
+                        {
+                            <input type_file="number" name="soLuong" value="@item.iSoLuong" class="form-control me-2" style="width: 70px;" min="1" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">Cập nhật</button>
+                        }
+                    </td>
+                    <td>@string.Format("{0:N0}", item.dThanhTien) VNĐ</td>
+                    <td>
+                        @Html.ActionLink("Xóa", "XoaMatHang", "GioHang", new { maSach = item.iMaSach }, new { @class = "btn btn-danger btn-sm", @onclick = "return confirm('Bạn chắc chắn muốn xóa?');" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-light">
+                <td colspan="4" class="text-end"><strong>Tổng số lượng:</strong></td>
+                <td><strong>@Model.Cart.TongSLHang()</strong></td>
+                <td colspan="2"></td>
+            </tr>
+            <tr class="table-light">
+                <td colspan="4" class="text-end"><strong>TỔNG TIỀN:</strong></td>
+                <td colspan="3"><h4 class="text-danger"><strong>@string.Format("{0:N0}", Model.Cart.TongThanhTien()) VNĐ</strong></h4></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-7">
+            <h3 class="text-success">Thông tin khách hàng</h3>
+            @if (Model.Customer == null)
+            {
+                <div class="alert alert-warning">
+                    Vui lòng <strong>@Html.ActionLink("Đăng nhập", "Login", "Home")</strong> để đặt hàng.
+                </div>
+            }
+            else
+            {
+                <table class="table table-borderless">
+                    <tr>
+                        <td><strong>Họ tên:</strong></td>
+                        <td>@Model.Customer.HoTen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Địa chỉ:</strong></td>
+                        <td>@Model.Customer.DiaChi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Điện thoại:</strong></td>
+                        <td>@Model.Customer.DienThoai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td>@Model.Customer.Email</td>
+                    </tr>
+                </table>
+
+                <h3 class="text-success">Thông tin đặt hàng</h3>
+                using (Html.BeginForm("DatHang", "GioHang", FormMethod.Post))
+                {
+                    <table class="table table-borderless">
+                        <tr>
+                            <td><strong>Ngày đặt:</strong></td>
+                            <td>@DateTime.Now.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtdate" class="form-label"><strong>Ngày giao:</strong></label></td>
+                            <td>
+                                <input type="date" name="txtdate" id="txtdate" class="form-control" required />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>
+                                <input type="submit" value="Đồng ý đặt hàng" class="btn btn-success" />
+                            </td>
+                        </tr>
+                    </table>
+                }
+            }
+        </div>
+    </div>
+}

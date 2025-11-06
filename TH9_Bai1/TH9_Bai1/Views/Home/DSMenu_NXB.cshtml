@@ -1,0 +1,12 @@
+﻿@model IEnumerable<TH9_Bai1.Models.NhaXuatBan>
+
+
+<ul class="nav flex-column">
+    @foreach (var nxb in Model)
+    {
+        <li class=" nav-item border">
+            @Html.ActionLink(nxb.TenNXB, "HTSachTheoNXB", "Home", new { id = nxb.MaNXB }, new { @class = "nav-link" })
+        </li>
+    }
+
+</ul>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<TH9_Bai1.Models.Sach>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <div class="card-container">
+            @foreach (var s in Model)
+            {
+                <div class="card">
+                    <div class="card-img-container">
+                        <img src="~/Content/HinhAnhSP/@s.AnhBia" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">@s.TenSach</h3>
+                        @Html.ActionLink("Chi Tiết", "XemChiTiet", "Home", new { id = s.MaSach }, new { @class = "btn btn-warning" })
+                    </div>
+                    @Html.ActionLink("Thêm vào giỏ",
+                 "ThemMatHang",
+                 "GioHang",
+                 new { maSach = s.MaSach },
+                 new { @class = "btn btn-success btn-sm" })
+                </div>
+            }
+
+        </div>
+    </div>
+</main>

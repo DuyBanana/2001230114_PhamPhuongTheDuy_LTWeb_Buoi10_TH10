@@ -1,0 +1,36 @@
+﻿@model TH9_Bai1.Models.Sach
+
+@{
+    ViewBag.Title = "Xác nhận Xóa Sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Xác nhận Xóa Sách</h2>
+
+<h3>Bạn có chắc chắn muốn xóa cuốn sách này?</h3>
+<div>
+    <h4>@Model.TenSach</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Ảnh bìa</dt>
+        <dd class="col-sm-10"><img src="~/Content/HinhAnhSP/@Model.AnhBia" width="100" /></dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.GiaBan)</dt>
+        <dd class="col-sm-10">@string.Format("{0:N0}", Model.GiaBan) VNĐ</dd>
+
+        <dt class="col-sm-2">Chủ Đề</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.ChuDe.TenChuDe)</dd>
+    </dl>
+
+    @* Form này sẽ post về Action "XoaSach" (do có [ActionName("XoaSach")] trên Controller) *@
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            @* Sửa link quay lại trỏ về "QuanLySach" *@
+            @Html.ActionLink("Quay lại danh sách", "QuanLySach")
+        </div>
+    }
+</div>

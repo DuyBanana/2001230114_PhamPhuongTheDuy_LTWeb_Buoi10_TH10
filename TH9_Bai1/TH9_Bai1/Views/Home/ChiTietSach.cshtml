@@ -1,0 +1,42 @@
+﻿@model TH9_Bai1.Models.Sach
+
+@{
+    ViewBag.Title = "Chi Tiết Sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Chi Tiết Sách</h2>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Ảnh bìa</dt>
+        <dd class="col-sm-10"><img src="~/Content/HinhAnhSP/@Model.AnhBia" width="150" /></dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.TenSach)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.TenSach)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.GiaBan)</dt>
+        <dd class="col-sm-10">@string.Format("{0:N0}", Model.GiaBan) VNĐ</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.MoTa)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.MoTa)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.NgayCapNhat)</dt>
+        <dd class="col-sm-10">@Model.NgayCapNhat.Value.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.SoLuongTon)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.SoLuongTon)</dd>
+
+        <dt class="col-sm-2">Chủ Đề</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.ChuDe.TenChuDe)</dd>
+
+        <dt class="col-sm-2">Nhà Xuất Bản</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.NhaXuatBan.TenNXB)</dd>
+    </dl>
+</div>
+<p>
+    @* Sửa link Sửa và link Quay lại *@
+    @Html.ActionLink("Sửa", "SuaSach", new { id = Model.MaSach }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Quay lại danh sách", "QuanLySach")
+</p>
